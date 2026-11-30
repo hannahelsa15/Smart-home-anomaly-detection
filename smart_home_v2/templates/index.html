@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home | Environmental Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="dashboard">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SMART HOME MONITORING</p>
+                <h1>Environmental Overview</h1>
+                <p class="subtitle">Live temperature and humidity monitoring</p>
+            </div>
+            <div class="connection">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="connectionStatus">Connecting...</span>
+            </div>
+        </header>
+
+        <section class="meta-row">
+                   <section class="chart-section health-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Device Health</h2>
+                    <p>ESP32 connectivity and data freshness</p>
+                </div>
+                <div class="health-status">
+                    <span class="status-dot" id="healthDot"></span>
+                    <strong id="healthStatus">Checking...</strong>
+                </div>
+            </div>
+
+            <div class="health-grid">
+                <div class="health-item">
+                    <span>Last successful reading</span>
+                    <strong id="healthLastSeen">--</strong>
+                </div>
+                <div class="health-item">
+                    <span>Reading age</span>
+                    <strong id="healthAge">--</strong>
+                </div>
+                <div class="health-item">
+                    <span>Interruption duration</span>
+                    <strong id="healthInterruption">--</strong>
+                </div>
+            </div>
+        </section> 
+            <span>Device: <strong id="deviceId">esp32_01</strong></span>
+            <span>Last updated: <strong id="lastUpdated">Waiting for data</strong></span>
+        </section>
+
+        <section class="metrics">
+            <article class="metric-card">
+                <p class="metric-label">TEMPERATURE</p>
+                <div class="metric-value">
+                    <span id="temperature">--</span><span class="unit">°C</span>
+                </div>
+                <p class="metric-note">Current sensor reading</p>
+            </article>
+
+            <article class="metric-card">
+                <p class="metric-label">HUMIDITY</p>
+                <div class="metric-value">
+                    <span id="humidity">--</span><span class="unit">%</span>
+                </div>
+                <p class="metric-note">Relative humidity</p>
+            </article>
+
+            <article class="metric-card">
+                <p class="metric-label">TOTAL READINGS</p>
+                <div class="metric-value">
+                    <span id="totalReadings">0</span>
+                </div>
+                <p class="metric-note">Records collected</p>
+            </article>
+        </section>
+
+        <section class="chart-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Temperature history</h2>
+                    <p>Recent sensor readings</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Humidity history</h2>
+                    <p>Recent sensor readings</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="humidityChart"></canvas>
+            </div>
+        </section>
+
+
+        <section class="chart-section network-section" id="networkIdsSection">
+            <div class="section-heading network-heading">
+                <div>
+                    <h2>Network Intrusion Detection</h2>
+                    <p>Network traffic classification and anomaly monitoring</p>
+                </div>
+                <span class="network-source">RECORDED CAPTURE · PROVISIONAL THRESHOLD</span>
+            </div>
+
+            <div class="network-metrics">
+                <article class="network-metric">
+                    <span>Total flows</span>
+                    <strong id="networkTotalFlows">--</strong>
+                </article>
+                <article class="network-metric">
+                    <span>Normal traffic</span>
+                    <strong id="networkNormalFlows">--</strong>
+                </article>
+                <article class="network-metric">
+                    <span>Potential anomalies</span>
+                    <strong id="networkAnomalyCount">--</strong>
+                </article>
+                <article class="network-metric">
+                    <span>Mean inference latency</span>
+                    <strong id="networkLatency">--</strong>
+                </article>
+            </div>
+
+            <div class="network-summary">
+                <span>Potential anomaly rate</span>
+                <strong id="networkAnomalyRate">--</strong>
+                <span id="networkDataStatus">Loading network results...</span>
+            </div>
+
+            <div class="section-heading anomaly-heading">
+                <div>
+                    <h2>Potential Anomalies</h2>
+                    <p>Unverified records flagged by the Isolation Forest model</p>
+                </div>
+            </div>
+
+            <div class="network-table-wrap">
+                <table class="network-table">
+                    <thead>
+                        <tr>
+                            <th>Capture</th>
+                            <th>Source IP</th>
+                            <th>Destination IP</th>
+                            <th>Protocol</th>
+                            <th>Port</th>
+                            <th>Anomaly score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="networkAnomalyRows">
+                        <tr><td colspan="7">Loading records...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="network-note">
+                Anomaly predictions indicate unusual traffic patterns, not confirmed attacks.
+                The threshold is provisional and requires further validation.
+            </p>
+        </section>
+
+        <footer>
+            <span>Smart Home Environmental Monitoring System</span>
+            <span>ESP32 · DHT11 · MQTT</span>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

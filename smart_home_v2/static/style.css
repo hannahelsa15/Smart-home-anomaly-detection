@@ -1,0 +1,400 @@
+:root {
+    --background: #111b27;
+    --panel: #1b2938;
+    --panel-border: #2b3b4d;
+    --text: #e5edf4;
+    --muted: #91a1b2;
+    --teal: #55b6a5;
+    --teal-soft: #284b4b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+.dashboard {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 42px 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 29px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.subtitle,
+.section-heading p,
+.metric-note {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.subtitle {
+    margin-top: 9px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #8996a3;
+}
+
+.status-dot.online {
+    background: var(--teal);
+}
+
+.status-dot.offline {
+    background: #d07878;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 15px 0;
+    margin-bottom: 24px;
+}
+
+.meta-row strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.metric-card,
+.chart-section {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 7px;
+}
+
+.metric-card {
+    padding: 22px;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin: 0 0 20px;
+}
+
+.metric-value {
+    font-size: 35px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.unit {
+    color: var(--teal);
+    font-size: 20px;
+    margin-left: 5px;
+}
+
+.metric-note {
+    margin: 12px 0 0;
+}
+
+.chart-section {
+    padding: 23px;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.section-heading p {
+    margin: 7px 0 0;
+}
+
+.chart-container {
+    height: 250px;
+    position: relative;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 18px 2px;
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        padding: 28px 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 220px;
+    }
+
+    .chart-section {
+        padding: 16px;
+    }
+}
+/* Device Health Section */
+
+.health-section {
+    margin-top: 24px;
+}
+
+.health-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+}
+
+.health-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.health-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background: rgba(17, 27, 39, 0.55);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+}
+
+.health-item span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.health-item strong {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .health-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Session 4: Network IDS dashboard */
+
+.network-section {
+    margin-top: 25px;
+}
+
+.network-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.network-source {
+    color: var(--teal);
+    border: 1px solid var(--panel-border);
+    background: rgba(85, 182, 165, 0.08);
+    border-radius: 5px;
+    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.network-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.network-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 19px;
+    background: rgba(17, 27, 39, 0.55);
+    border: 1px solid var(--panel-border);
+    border-radius: 9px;
+}
+
+.network-metric span,
+.network-summary span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.network-metric strong {
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.network-metric:nth-child(3) strong {
+    color: #e0a16e;
+}
+
+.network-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 17px;
+    margin-bottom: 25px;
+    background: rgba(17, 27, 39, 0.55);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+}
+
+.network-summary strong {
+    color: var(--teal);
+    font-size: 16px;
+}
+
+.network-summary #networkDataStatus {
+    margin-left: auto;
+}
+
+.anomaly-heading {
+    margin-top: 10px;
+}
+
+.network-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+}
+
+.network-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+    font-size: 12px;
+}
+
+.network-table th,
+.network-table td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--panel-border);
+    white-space: nowrap;
+}
+
+.network-table th {
+    color: var(--muted);
+    background: rgba(17, 27, 39, 0.7);
+    font-weight: 600;
+}
+
+.network-table td {
+    color: var(--text);
+}
+
+.network-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.anomaly-label {
+    color: #e0a16e !important;
+    font-weight: 600;
+}
+
+.network-note {
+    margin: 15px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+    .network-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .network-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .network-summary #networkDataStatus {
+        width: 100%;
+        margin-left: 0;
+    }
+}

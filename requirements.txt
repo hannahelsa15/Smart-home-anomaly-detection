@@ -1,0 +1,46 @@
+# ==============================================================================
+# Requirements: Privacy-Preserving Anomaly Detection in Smart Home Networks
+# ==============================================================================
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 1. Core Data Processing & Feature Engineering
+# ──────────────────────────────────────────────────────────────────────────────
+numpy>=1.24.0,<2.5.0
+pandas>=2.0.0
+scipy>=1.10.0
+joblib>=1.3.0
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 2. Machine Learning & Traditional Anomaly Detection
+# ──────────────────────────────────────────────────────────────────────────────
+scikit-learn>=1.3.0
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 3. Deep Learning & Differential Privacy (Training PC)
+# ──────────────────────────────────────────────────────────────────────────────
+# For PC / Server training:
+tensorflow>=2.15.0
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 4. Raspberry Pi / Edge Deployment (Optional Minimal Runtime)
+# ──────────────────────────────────────────────────────────────────────────────
+# On a physical Raspberry Pi, you do NOT need full TensorFlow.
+# Install tflite-runtime instead for minimal disk and RAM usage:
+#
+#   pip install tflite-runtime
+#
+# Note: On standard Linux ARM (Raspberry Pi OS 64-bit Debian Bullseye/Bookworm),
+# install wheel via:
+#   pip install --extra-index-url https://google-coral.github.io/py-repo/ tflite_runtime
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 5. Optional Model Export Tools
+# ──────────────────────────────────────────────────────────────────────────────
+# If exporting to ONNX format:
+# tf2onnx>=1.15.0
+# onnx>=1.15.0
+
+# Flask dashboard and device communication
+Flask>=3.0.0
+paho-mqtt>=2.0.0
+pyserial>=3.5
